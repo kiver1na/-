@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+<meta charset="UTF-8">
+<title>Ресторан "Pinky"</title>
+
+<style>
+body 
+{ 
+font-family: serif; 
+line-height: 1,5; 
+margin: 0; 
+padding: 0; 
+color: #660033; 
+animation: fadeIn 3s ease-out;
+background-color: #FFF6ED;
+}
+
+header 
+{ 
+background: #f09db9; 
+color: #660033; 
+padding: 0.1rem; 
+text-align: center; 
+font-size: 2.5rem;
+letter-spacing: 80px;
+font-family: serif; 
+transition: background-color 1s ease;
+
+
+}
+header:hover 
+{ 
+background-color: #ef7ba0; 
+}
+
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to   { opacity: 1; } 
+}
+
+nav 
+{ 
+background: #f3ceda; 
+padding: 0.5rem; 
+text-align: center;
+}
+
+nav a 
+{ 
+color: #660033; 
+margin: 0 15px; 
+text-decoration: none; 
+}
+
+section 
+{ 
+padding: 20px; 
+max-width: 800px; 
+margin: auto; 
+border-bottom: 1px solid #ccc; 
+}
+
+.menu-item 
+{ 
+display: flex; 
+justify-content: space-between; 
+margin-bottom: 10px; 
+}
+
+.gallery img 
+{ 
+width: 100%; 
+height: auto; 
+border-radius: 8px; 
+margin-bottom: 10px;
+}
+
+form 
+{ 
+display: flex; 
+flex-direction: column; 
+}
+
+input, textarea, button 
+{ 
+margin-bottom: 10px; 
+padding: 10px; 
+background-color: #FFFDFA;
+Border: solid 2px;
+border-color: #ef7ba0;
+}
+
+button 
+{ 
+background: #f3ceda; 
+color: white; 
+border: none; 
+cursor: pointer; 
+}
+
+button:hover 
+{ 
+background-color: #ef7ba0; 
+}
+
+footer 
+{ 
+text-align: center; 
+padding: 20px; 
+background: #f09db9; 
+}
+
+@keyframes bounce 
+{
+0% 
+{
+transform: translateY(0);
+}
+
+50% 
+{
+transform: translateY(-50px);
+}
+
+100% 
+{
+transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1 id="top-element">Pinky</h1>
+</header>
+
+<nav id="main-nav">
+<a href="#menu">Меню</a>
+<a href="#interior">Интерьер</a>
+<a href="#booking">Бронь</a>
+<a href="#contacts">Контакты</a>
+</nav>
+
+<section id="menu">
+<h2>Наше меню</h2>
+<div class="menu-item"><span>Закуска: "Розовые облака"</span> <span>1450 ₽</span></div>
+<div class="menu-item"><span>Первое блюдо: Крем-суп "Розовый закат"</span> <span>1600 ₽</span></div>
+<div class="menu-item"><span>Основное блюдо: "Пинки-лосось"</span> <span>1800 ₽</span></div>
+<div class="menu-item"><span>Десерт: "Розовая мечта"</span> <span>1400 ₽</span></div>
+<div class="menu-item"><span>Напиток: Коктейль "Розовый фламинго"</span> <span>1200 ₽</span></div>
+</section>
+
+<section id="interior">
+<h2>Наш Интерьер</h2>
+<div class="gallery">
+<img src="https://res.cloudinary.com/dpn0z8h2o/image/upload/pinky_photo_p3idhz" alt="Зал 1">
+</div>
+</section>
+
+<section id="booking">
+<h2>Забронировать столик</h2>
+<form id="booking-form">
+<input type="text" placeholder="Ваше имя" required>
+<input type="tel" placeholder="Телефон" required>
+<input type="datetime-local" id="event" name="event" min="2026-05-01T09:00" max="2026-12-31T18:00" required>
+<textarea placeholder="Количество гостей и пожелания"></textarea>
+<button type="submit">Забронировать</button>
+</form>
+</section>
+
+<section id="contacts">
+<h2>Контакты</h2>
+<p>📍 Адрес: просп. Гагарина, 46, Нижний Новгород, Нижегородская обл., 603950 </p>
+<p>📞 Телефон: +7 (999) 888-77-66</p>
+<p>📧 Email: pinkyVsemRadi@yammy.ru</p>
+</section>
+
+<footer>
+<p>&copy; 2026 Ресторан "Pinky"</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+window.scrollTo(0, 0);
+document.querySelectorAll('nav a').forEach(anchor => {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+const targetId = this.getAttribute('href');
+const targetElement = document.querySelector(targetId);
+if (targetElement) {
+window.scrollTo({
+top: targetElement.offsetTop - 20,
+behavior: 'smooth'
+});
+}
+});
+});
+ const bookingForm = document.getElementById('booking-form');
+bookingForm.addEventListener('submit', function(e) {
+e.preventDefault();
+alert('Спасибо! Ваш запрос на бронирование принят. Мы свяжемся с вами в ближайшее время.');
+bookingForm.reset();
+});
+});
+</script>
+
+</body>
+
+</html>
